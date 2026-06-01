@@ -1,0 +1,420 @@
+{
+  "usuarios_base": [
+    { "id": 1, "nombre": "Juan Pérez",         "email": "juan@instituto.edu",  "password": "123456",     "perfil": "alumno",  "activo": true, "dni": "12345678" },
+    { "id": 2, "nombre": "Prof. María García",  "email": "maria@instituto.edu", "password": "docente123", "perfil": "docente", "activo": true, "dni": "87654321" },
+    { "id": 3, "nombre": "Admin Sistema",       "email": "admin@instituto.edu", "password": "admin123",   "perfil": "admin",   "activo": true, "dni": "99887766" }
+  ],
+  "novedades": {
+    "categorias": [
+      { "id": 1, "nombre": "Académico",     "color": "#1F4E79", "icono": "📚" },
+      { "id": 2, "nombre": "Social",        "color": "#70AD47", "icono": "🎉" },
+      { "id": 3, "nombre": "Institucional", "color": "#FFC000", "icono": "🏛️" },
+      { "id": 4, "nombre": "Urgente",       "color": "#C00000", "icono": "⚠️" }
+    ],
+    "items": [
+      { "id": 1, "titulo": "Inscripción a materias del 2do cuatrimestre", "contenido": "Se encuentra abierta la inscripción a materias del segundo cuatrimestre. Recordá tener al día tu situación académica.", "categoria_id": 3, "fecha": "2025-07-15T10:00:00", "destacada": true },
+      { "id": 2, "titulo": "Parcial de Técnicas de Programación", "contenido": "Recordamos que el parcial será el próximo jueves en el aula 3. Temas: HTML, CSS y JavaScript básico.", "categoria_id": 1, "fecha": "2025-05-10T14:30:00", "destacada": false },
+      { "id": 3, "titulo": "Fiesta de fin de año del instituto", "contenido": "Los invitamos a celebrar juntos el cierre del año. Habrá música, comida y sorteos. ¡No se lo pierdan!", "categoria_id": 2, "fecha": "2025-12-05T20:00:00", "destacada": true },
+      { "id": 4, "titulo": "URGENTE: Cambio de aula", "contenido": "La clase de Estadística del día viernes se traslada al aula 7 por refacciones en el edificio principal.", "categoria_id": 4, "fecha": "2025-05-08T08:00:00", "destacada": true }
+    ]
+  },
+  "calendario_base": [
+    { "id": "b1", "titulo": "Parcial Técnicas de Programación", "fecha": "2025-05-10", "color": "#C00000" },
+    { "id": "b2", "titulo": "Entrega TP Integrador",            "fecha": "2025-05-20", "color": "#1F4E79" },
+    { "id": "b3", "titulo": "Feriado Nacional",                 "fecha": "2025-05-25", "color": "#FFC000" },
+    { "id": "b4", "titulo": "Recuperatorio Estadística",        "fecha": "2025-05-28", "color": "#C00000" },
+    { "id": "b5", "titulo": "Inscripción 2do cuatrimestre",     "fecha": "2025-07-15", "color": "#70AD47" },
+    { "id": "b6", "titulo": "Inicio 2do cuatrimestre",          "fecha": "2025-08-04", "color": "#70AD47" }
+  ],
+  "eventos": [
+    { "id": 1, "titulo": "Hackathon de Programación", "descripcion": "Competencia de programación de 8 horas. Formá tu equipo de hasta 3 personas y resolvé desafíos reales.", "fecha": "2025-06-15", "hora": "09:00", "lugar": "Aula Magna", "cupo_total": 30, "inscriptos": 18, "estado": "abierto", "categoria": "Académico", "color": "#1F4E79" },
+    { "id": 2, "titulo": "Fiesta de Bienvenida", "descripcion": "Celebramos el inicio del año con música, comida y juegos. ¡Todos son bienvenidos!", "fecha": "2025-05-30", "hora": "19:00", "lugar": "Patio Central", "cupo_total": 100, "inscriptos": 100, "estado": "completo", "categoria": "Social", "color": "#70AD47" },
+    { "id": 3, "titulo": "Charla: Inteligencia Artificial hoy", "descripcion": "Disertante invitado del sector tecnológico hablará sobre el impacto de la IA en el mercado laboral.", "fecha": "2025-06-05", "hora": "18:00", "lugar": "Sala de Conferencias", "cupo_total": 50, "inscriptos": 32, "estado": "abierto", "categoria": "Académico", "color": "#1F4E79" },
+    { "id": 4, "titulo": "Torneo de Ajedrez", "descripcion": "Torneo interno del instituto. Todos los niveles son bienvenidos.", "fecha": "2025-06-20", "hora": "14:00", "lugar": "Biblioteca", "cupo_total": 20, "inscriptos": 8, "estado": "abierto", "categoria": "Social", "color": "#70AD47" },
+    { "id": 5, "titulo": "Exposición de Proyectos Finales", "descripcion": "Los alumnos de último año presentan sus proyectos integradores ante docentes y empresas.", "fecha": "2025-07-10", "hora": "10:00", "lugar": "Aula Magna", "cupo_total": 80, "inscriptos": 45, "estado": "abierto", "categoria": "Institucional", "color": "#FFC000" }
+  ],
+  "carreras": [
+    { "id": 1, "titulo": "Profesorado de Educación Inicial",                 "tipo": "Profesorado", "duracion": "4 años", "color": "#9B59B6", "icono": "👶", "desc": "Forma docentes capacitados para acompañar el desarrollo integral de niños en la primera infancia, con sólida formación pedagógica y didáctica.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 101, "nombre": "Pedagogía",                           "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 102, "nombre": "Psicología Educacional",              "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 103, "nombre": "Didáctica General",                   "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 104, "nombre": "Historia de la Educación",            "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] },
+            { "id": 105, "nombre": "Problemáticas Socioculturales",       "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 106, "nombre": "Práctica Docente I",                  "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 107, "nombre": "Didáctica de Nivel Inicial",          "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Didáctica General"] },
+            { "id": 108, "nombre": "Literatura Infantil",                  "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 109, "nombre": "Desarrollo Psicomotriz",              "cuatrimestre": 1, "horas_semana": 3, "correlativas": ["Psicología Educacional"] },
+            { "id": 110, "nombre": "Expresión Artística",                 "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] },
+            { "id": 111, "nombre": "Matemática para el Nivel Inicial",    "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] },
+            { "id": 112, "nombre": "Práctica Docente II",                 "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Práctica Docente I"] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 113, "nombre": "Ciencias Naturales y su Didáctica",   "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 114, "nombre": "Ciencias Sociales y su Didáctica",    "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 115, "nombre": "Educación Musical",                   "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 116, "nombre": "Educación Física",                    "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 117, "nombre": "Lengua y Literatura",                 "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Literatura Infantil"] },
+            { "id": 118, "nombre": "Práctica Docente III",                "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Práctica Docente II"] }
+          ]
+        },
+        {
+          "anio": 4, "label": "4° Año",
+          "materias": [
+            { "id": 119, "nombre": "Gestión de Instituciones Educativas", "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 120, "nombre": "Ética y Deontología Profesional",     "cuatrimestre": 1, "horas_semana": 2, "correlativas": [] },
+            { "id": 121, "nombre": "Investigación Educativa",             "cuatrimestre": 1, "horas_semana": 3, "correlativas": ["Pedagogía"] },
+            { "id": 122, "nombre": "Política Educacional",                "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 123, "nombre": "Taller Integrador",                   "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Investigación Educativa"] },
+            { "id": 124, "nombre": "Práctica Docente IV (Residencia)",    "cuatrimestre": 2, "horas_semana": 8, "correlativas": ["Práctica Docente III"] }
+          ]
+        }
+      ]
+    },
+    { "id": 2, "titulo": "Curso de Formación Básica en Inglés",              "tipo": "Curso",       "duracion": "1 año",  "color": "#E67E22", "icono": "🇬🇧", "desc": "Introducción al idioma inglés con énfasis en comunicación oral y escrita. Ideal para quienes desean iniciarse en el aprendizaje del idioma.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Cuatrimestre",
+          "materias": [
+            { "id": 201, "nombre": "Inglés Básico I",                     "cuatrimestre": 1, "horas_semana": 6, "correlativas": [] },
+            { "id": 202, "nombre": "Fonética y Pronunciación",            "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 203, "nombre": "Comprensión Lectora Básica",          "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Cuatrimestre",
+          "materias": [
+            { "id": 204, "nombre": "Inglés Básico II",                    "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Inglés Básico I"] },
+            { "id": 205, "nombre": "Escritura y Redacción",               "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Inglés Básico I"] },
+            { "id": 206, "nombre": "Conversación y Expresión Oral",       "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Fonética y Pronunciación"] }
+          ]
+        }
+      ]
+    },
+    { "id": 3, "titulo": "Tecnicatura Superior en Enfermería",               "tipo": "Tecnicatura", "duracion": "3 años", "color": "#E74C3C", "icono": "🏥", "desc": "Formación de técnicos en enfermería con capacidades para la atención y cuidado de pacientes en distintos ámbitos de la salud.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 301, "nombre": "Anatomía y Fisiología",               "cuatrimestre": 1, "horas_semana": 5, "correlativas": [] },
+            { "id": 302, "nombre": "Introducción a la Enfermería",        "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 303, "nombre": "Bioquímica Aplicada",                 "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 304, "nombre": "Microbiología e Higiene",             "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] },
+            { "id": 305, "nombre": "Farmacología Básica",                 "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Anatomía y Fisiología"] },
+            { "id": 306, "nombre": "Enfermería Básica",                   "cuatrimestre": 2, "horas_semana": 5, "correlativas": ["Introducción a la Enfermería"] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 307, "nombre": "Enfermería Médico-Quirúrgica I",     "cuatrimestre": 1, "horas_semana": 5, "correlativas": ["Enfermería Básica"] },
+            { "id": 308, "nombre": "Nutrición y Dietética",              "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 309, "nombre": "Salud Pública y Comunitaria",        "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 310, "nombre": "Enfermería Médico-Quirúrgica II",    "cuatrimestre": 2, "horas_semana": 5, "correlativas": ["Enfermería Médico-Quirúrgica I"] },
+            { "id": 311, "nombre": "Pediatría y Neonatología",           "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Enfermería Básica"] },
+            { "id": 312, "nombre": "Práctica Profesional I",             "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Enfermería Médico-Quirúrgica I"] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 313, "nombre": "Enfermería en Salud Mental",         "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Enfermería Médico-Quirúrgica II"] },
+            { "id": 314, "nombre": "Enfermería Obstétrica",              "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Enfermería Médico-Quirúrgica II"] },
+            { "id": 315, "nombre": "Urgencias y Emergencias",            "cuatrimestre": 2, "horas_semana": 5, "correlativas": ["Enfermería Médico-Quirúrgica II"] },
+            { "id": 316, "nombre": "Administración en Servicios de Salud", "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] },
+            { "id": 317, "nombre": "Ética Profesional",                  "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 318, "nombre": "Práctica Profesional II",            "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Práctica Profesional I", "Enfermería Médico-Quirúrgica II"] }
+          ]
+        }
+      ]
+    },
+    { "id": 4, "titulo": "Tecnicatura Superior en Ciencia de Datos e IA",    "tipo": "Tecnicatura", "duracion": "3 años", "color": "#1F4E79", "icono": "🤖", "desc": "Carrera orientada al análisis de datos, machine learning e inteligencia artificial. Alta demanda en el mercado laboral actual.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 1,  "nombre": "Lógica Computacional",                          "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 2,  "nombre": "Administración y Gestión de Bases de Datos",    "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 3,  "nombre": "Elementos de Análisis Matemático",              "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 4,  "nombre": "Estadística y Probabilidades para Gestión de Datos", "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 5,  "nombre": "Inglés para Ciencia de Datos e IA I",           "cuatrimestre": 1, "horas_semana": 2, "correlativas": [] },
+            { "id": 6,  "nombre": "Inglés para Ciencia de Datos e IA II",          "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 7,  "nombre": "Técnicas de Programación",                      "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 8,  "nombre": "PP: Aproximación al Campo Laboral",             "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 9,  "nombre": "Desarrollo de Sistemas de Inteligencia Artificial", "cuatrimestre": 1, "horas_semana": 5,
+              "correlativas": ["Administración y Gestión de Bases de Datos", "Lógica Computacional"] },
+            { "id": 10, "nombre": "Modelizado de Minería de Datos",                "cuatrimestre": 2, "horas_semana": 5, "correlativas": [] },
+            { "id": 11, "nombre": "Técnicas de Procesamiento del Habla",           "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 12, "nombre": "Procesamiento de Aprendizaje Automático",       "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 13, "nombre": "Ciencia de Datos",                              "cuatrimestre": 1, "horas_semana": 6,
+              "correlativas": ["Administración y Gestión de Bases de Datos", "Estadística y Probabilidades para Gestión de Datos"] },
+            { "id": 14, "nombre": "PP: Análisis y Exploración de Datos",          "cuatrimestre": 2, "horas_semana": 6,
+              "correlativas": ["Ciencia de Datos"] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 15, "nombre": "Gestión de Proyectos",                          "cuatrimestre": 1, "horas_semana": 2, "correlativas": [] },
+            { "id": 16, "nombre": "Taller de Comunicación",                        "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 17, "nombre": "Seminario de Actualización",                    "cuatrimestre": 1, "horas_semana": 7, "correlativas": [] },
+            { "id": 18, "nombre": "Técnicas de Procesamiento Digital de Imágenes", "cuatrimestre": 2, "horas_semana": 7, "correlativas": [] },
+            { "id": 19, "nombre": "PP: Modelizado de Sistemas de IA",              "cuatrimestre": 1, "horas_semana": 4,
+              "correlativas": ["Desarrollo de Sistemas de Inteligencia Artificial"] },
+            { "id": 20, "nombre": "PP: Proyecto Integrador",                       "cuatrimestre": 2, "horas_semana": 4,
+              "correlativas": ["PP: Análisis y Exploración de Datos", "PP: Modelizado de Sistemas de IA"] },
+            { "id": 21, "nombre": "Tecnología y Ambiente",                         "cuatrimestre": 1, "horas_semana": 2, "correlativas": [] },
+            { "id": 22, "nombre": "Trabajo, Tecnología y Sociedad",                "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] }
+          ]
+        }
+      ]
+    },
+    { "id": 5, "titulo": "Tecnicatura Superior en Acompañamiento Terapéutico","tipo": "Tecnicatura", "duracion": "3 años", "color": "#70AD47", "icono": "🤝", "desc": "Formación de profesionales que brindan apoyo y acompañamiento a personas con distintas necesidades en el ámbito de la salud mental.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 101, "nombre": "Salud Pública y Salud Mental",                             "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 102, "nombre": "Contextualización del Campo Profesional del AT",           "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 103, "nombre": "Principios Médicos y de Psicofarmacología",                "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 104, "nombre": "Fundamentos de Psicología General e Intervención Sociocomunitaria", "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 105, "nombre": "Psicología de los Ciclos Vitales",                         "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 106, "nombre": "Psicopatología",                                           "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Fundamentos de Psicología General e Intervención Sociocomunitaria"] },
+            { "id": 107, "nombre": "Modalidades de Intervención en el Acompañamiento Terapéutico", "cuatrimestre": 1, "horas_semana": 8, "correlativas": [] },
+            { "id": 108, "nombre": "Prácticas Profesionalizantes 1",                          "cuatrimestre": 2, "horas_semana": 8, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 201, "nombre": "Investigación en Salud",         "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Salud Pública y Salud Mental"] },
+            { "id": 202, "nombre": "Modelo de Ocupación Humana",     "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 203, "nombre": "Ética",                          "cuatrimestre": 1, "horas_semana": 2, "correlativas": [] },
+            { "id": 204, "nombre": "Acompañamiento Terapéutico",     "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Modalidades de Intervención en el Acompañamiento Terapéutico"] },
+            { "id": 205, "nombre": "Psicología de Grupos",           "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 206, "nombre": "Sistemas Familiares",            "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 207, "nombre": "Psicofarmacología",              "cuatrimestre": 2, "horas_semana": 2, "correlativas": ["Principios Médicos y de Psicofarmacología"] },
+            { "id": 208, "nombre": "Prácticas Profesionalizantes 2", "cuatrimestre": 2, "horas_semana": 6, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 301, "nombre": "Inglés",                                                   "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 302, "nombre": "Organización y Gestión de los Servicios de Salud Mental",  "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Salud Pública y Salud Mental"] },
+            { "id": 303, "nombre": "Intervención Comunitaria y Recursos Sociales",             "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 304, "nombre": "Acompañamiento Terapéutico en la Niñez y Adolescencia",   "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Acompañamiento Terapéutico"] },
+            { "id": 305, "nombre": "Acompañamiento Terapéutico del Adulto y Adulto Mayor",    "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Acompañamiento Terapéutico"] },
+            { "id": 306, "nombre": "Prácticas Profesionalizantes 3",                          "cuatrimestre": 1, "horas_semana": 6, "correlativas": [] }
+          ]
+        }
+      ]
+    },
+    { "id": 8, "titulo": "Tecnicatura Superior en Comunicación Multimedial", "tipo": "Tecnicatura", "duracion": "3 años", "color": "#C0392B", "icono": "🎬", "desc": "Formación de técnicos en comunicación multimedial con capacidades en diseño, producción audiovisual, medios digitales y programación web.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 801, "nombre": "Álgebra",                                "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 802, "nombre": "Análisis Matemático I",                  "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 803, "nombre": "Inglés Técnico I",                       "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 804, "nombre": "Administración de las Organizaciones",   "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 805, "nombre": "Metodología de la Investigación",        "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 806, "nombre": "Introducción a la Programación",         "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 807, "nombre": "Fundamentos de Fotografía, Imagen y Sonido", "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 808, "nombre": "Comunicación",                           "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 809, "nombre": "Diseño de Información Conceptual",       "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 810, "nombre": "Laboratorio de Medios Digitales I",      "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 811, "nombre": "Probabilidad y Estadística",             "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Álgebra"] },
+            { "id": 812, "nombre": "Análisis Matemático II",                 "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Análisis Matemático I"] },
+            { "id": 813, "nombre": "Inglés Técnico II",                      "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Inglés Técnico I"] },
+            { "id": 814, "nombre": "Programación WEB",                       "cuatrimestre": 1, "horas_semana": 6, "correlativas": ["Introducción a la Programación"] },
+            { "id": 815, "nombre": "Medios Audiovisuales",                   "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Fundamentos de Fotografía, Imagen y Sonido"] },
+            { "id": 816, "nombre": "Medios Editoriales",                     "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Diseño de Información Conceptual"] },
+            { "id": 817, "nombre": "Laboratorio de Medios Digitales II",     "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Laboratorio de Medios Digitales I"] },
+            { "id": 818, "nombre": "Espacio de Definición Institucional I",  "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 819, "nombre": "Investigación Operativa",                "cuatrimestre": 1, "horas_semana": 6, "correlativas": ["Probabilidad y Estadística"] },
+            { "id": 820, "nombre": "Economía Empresarial",                   "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 821, "nombre": "Inglés Técnico III",                     "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Inglés Técnico II"] },
+            { "id": 822, "nombre": "Marketing Aplicado",                     "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Comunicación"] },
+            { "id": 823, "nombre": "Edición de Video",                       "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Medios Audiovisuales"] },
+            { "id": 824, "nombre": "Proyecto",                               "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Programación WEB", "Medios Editoriales"] },
+            { "id": 825, "nombre": "Práctica Profesional",                   "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Laboratorio de Medios Digitales II"] },
+            { "id": 826, "nombre": "Espacio de Definición Institucional II", "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        }
+      ]
+    },
+    { "id": 9, "titulo": "Profesorado en Psicopedagogía", "tipo": "Profesorado", "duracion": "4 años", "color": "#2E86AB", "icono": "🧠", "desc": "Carrera orientada a la formación de profesionales capaces de acompañar procesos de aprendizaje, realizar diagnósticos psicopedagógicos e intervenir en contextos educativos, clínicos e institucionales.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 901, "nombre": "Filosofía",                                    "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación General" },
+            { "id": 902, "nombre": "Estado y Sociedad",                            "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 903, "nombre": "Didáctica y Curriculum",                       "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 904, "nombre": "Pedagogía",                                    "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 905, "nombre": "Psicología General",                           "cuatrimestre": 1, "horas_anio": 96, "horas_semana": 3, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 906, "nombre": "Estadística Aplicada",                         "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 907, "nombre": "Bases Neurofisiológicas del Aprendizaje",      "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 908, "nombre": "Psicopedagogía",                               "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación Específica" },
+            { "id": 909, "nombre": "Práctica Profesional I: Inserción al Campo Psicopedagógico", "cuatrimestre": 2, "horas_anio": 96, "horas_semana": 3, "correlativas": [], "campo": "Práctica Profesional" }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 910, "nombre": "Problemáticas Socioculturales Contemporáneas", "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación General" },
+            { "id": 911, "nombre": "Psicología Psicoanalítica",                    "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología General"], "campo": "Formación de Fundamento" },
+            { "id": 912, "nombre": "Psicología Cognitiva",                         "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología General"], "campo": "Formación de Fundamento" },
+            { "id": 913, "nombre": "Psicología del Lenguaje",                      "cuatrimestre": 1, "horas_anio": 96, "horas_semana": 3, "correlativas": ["Psicología General"], "campo": "Formación de Fundamento" },
+            { "id": 914, "nombre": "Taller de Evaluación",                         "cuatrimestre": 2, "horas_anio": 32, "horas_semana": 1, "correlativas": ["Estadística Aplicada"], "campo": "Formación de Fundamento" },
+            { "id": 915, "nombre": "Taller de Medios y Recursos Didácticos",       "cuatrimestre": 2, "horas_anio": 32, "horas_semana": 1, "correlativas": ["Didáctica y Curriculum"], "campo": "Formación de Fundamento" },
+            { "id": 916, "nombre": "Psicología del Desarrollo I",                  "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología General"], "campo": "Formación Específica" },
+            { "id": 917, "nombre": "Psicología del Aprendizaje I",                 "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología General", "Psicopedagogía"], "campo": "Formación Específica" },
+            { "id": 918, "nombre": "Diagnóstico Psicopedagógico I",                "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicopedagogía", "Estadística Aplicada"], "campo": "Formación Específica" },
+            { "id": 919, "nombre": "EDI (Espacio de Definición Institucional)",    "cuatrimestre": 2, "horas_anio": 32, "horas_semana": 1, "correlativas": [], "campo": "EDI" },
+            { "id": 920, "nombre": "Práctica Profesional II",                      "cuatrimestre": 2, "horas_anio": 96, "horas_semana": 3, "correlativas": ["Práctica Profesional I: Inserción al Campo Psicopedagógico"], "campo": "Práctica Profesional" }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 921, "nombre": "Abordaje de Problemáticas Institucionales en el Ámbito Escolar", "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Pedagogía", "Problemáticas Socioculturales Contemporáneas"], "campo": "Formación General" },
+            { "id": 922, "nombre": "Lengua y su Enseñanza",                        "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología del Lenguaje"], "campo": "Formación de Fundamento" },
+            { "id": 923, "nombre": "Matemática y su Enseñanza",                    "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 924, "nombre": "Neurociencias",                                "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Bases Neurofisiológicas del Aprendizaje"], "campo": "Formación de Fundamento" },
+            { "id": 925, "nombre": "Psicología del Desarrollo II",                 "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología del Desarrollo I"], "campo": "Formación Específica" },
+            { "id": 926, "nombre": "Psicología del Aprendizaje II",                "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología del Aprendizaje I"], "campo": "Formación Específica" },
+            { "id": 927, "nombre": "Psicopatología",                               "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicología Psicoanalítica", "Psicología Cognitiva"], "campo": "Formación Específica" },
+            { "id": 928, "nombre": "Análisis y Dinámica de Grupos",                "cuatrimestre": 2, "horas_anio": 32, "horas_semana": 1, "correlativas": ["Psicología General"], "campo": "Formación Específica" },
+            { "id": 929, "nombre": "Atención al Sujeto Discapacitado",             "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Diagnóstico Psicopedagógico I"], "campo": "Formación Específica" },
+            { "id": 930, "nombre": "Diagnóstico Psicopedagógico II",               "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Diagnóstico Psicopedagógico I"], "campo": "Formación Específica" },
+            { "id": 931, "nombre": "EDI (Espacio de Definición Institucional)",    "cuatrimestre": 2, "horas_anio": 32, "horas_semana": 1, "correlativas": [], "campo": "EDI" },
+            { "id": 932, "nombre": "Eje Diagnóstico Psicopedagógico (PP III)",     "cuatrimestre": 2, "horas_anio": 96, "horas_semana": 3, "correlativas": ["Práctica Profesional II", "Diagnóstico Psicopedagógico I"], "campo": "Práctica Profesional" }
+          ]
+        },
+        {
+          "anio": 4, "label": "4° Año",
+          "materias": [
+            { "id": 933, "nombre": "Deontología y Ética Profesional",              "cuatrimestre": 1, "horas_anio": 48, "horas_semana": 2, "correlativas": [], "campo": "Formación de Fundamento" },
+            { "id": 934, "nombre": "Metodología de la Investigación Aplicada",     "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Estadística Aplicada"], "campo": "Formación de Fundamento" },
+            { "id": 935, "nombre": "Taller de Alfabetización",                     "cuatrimestre": 1, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Lengua y su Enseñanza"], "campo": "Formación Específica" },
+            { "id": 936, "nombre": "Prevención, Diagnóstico y Tratamiento Psicopedagógico", "cuatrimestre": 1, "horas_anio": 96, "horas_semana": 3, "correlativas": ["Diagnóstico Psicopedagógico II", "Psicología del Aprendizaje II"], "campo": "Formación Específica" },
+            { "id": 937, "nombre": "Psicopedagogía Laboral",                       "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Psicopedagogía"], "campo": "Formación Específica" },
+            { "id": 938, "nombre": "Psicopedagogía Institucional",                 "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Abordaje de Problemáticas Institucionales en el Ámbito Escolar"], "campo": "Formación Específica" },
+            { "id": 939, "nombre": "Psicopedagogía e Integración del Sujeto con Discapacidad", "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": ["Atención al Sujeto Discapacitado"], "campo": "Formación Específica" },
+            { "id": 940, "nombre": "EDI (Espacio de Definición Institucional)",    "cuatrimestre": 2, "horas_anio": 64, "horas_semana": 2, "correlativas": [], "campo": "EDI" },
+            { "id": 941, "nombre": "Práctica Profesional IV: Orientación Vocacional", "cuatrimestre": 2, "horas_anio": 192, "horas_semana": 6, "correlativas": ["Eje Diagnóstico Psicopedagógico (PP III)", "Prevención, Diagnóstico y Tratamiento Psicopedagógico"], "campo": "Práctica Profesional" }
+          ]
+        }
+      ]
+    },
+    { "id": 6, "titulo": "Tecnicatura Superior en Administración Financiera", "tipo": "Tecnicatura", "duracion": "3 años", "color": "#FFC000", "icono": "💰", "desc": "Carrera orientada a la gestión financiera, contabilidad y administración de recursos en organizaciones públicas y privadas.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 601, "nombre": "Contabilidad Básica",                 "cuatrimestre": 1, "horas_semana": 5, "correlativas": [] },
+            { "id": 602, "nombre": "Matemática Financiera",               "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 603, "nombre": "Economía General",                    "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 604, "nombre": "Contabilidad Intermedia",             "cuatrimestre": 2, "horas_semana": 5, "correlativas": ["Contabilidad Básica"] },
+            { "id": 605, "nombre": "Estadística Aplicada",                "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Matemática Financiera"] },
+            { "id": 606, "nombre": "Derecho Empresarial",                 "cuatrimestre": 2, "horas_semana": 3, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 607, "nombre": "Análisis Financiero",                 "cuatrimestre": 1, "horas_semana": 5, "correlativas": ["Contabilidad Intermedia"] },
+            { "id": 608, "nombre": "Costos y Presupuesto",                "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Contabilidad Intermedia"] },
+            { "id": 609, "nombre": "Administración de Empresas",          "cuatrimestre": 1, "horas_semana": 3, "correlativas": [] },
+            { "id": 610, "nombre": "Mercado de Capitales",                "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Análisis Financiero"] },
+            { "id": 611, "nombre": "Tributación y Legislación Fiscal",    "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Derecho Empresarial"] },
+            { "id": 612, "nombre": "Práctica Profesional I",              "cuatrimestre": 2, "horas_semana": 3, "correlativas": ["Análisis Financiero"] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 613, "nombre": "Gestión Financiera Empresarial",      "cuatrimestre": 1, "horas_semana": 5, "correlativas": ["Mercado de Capitales"] },
+            { "id": 614, "nombre": "Auditoría y Control Interno",         "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Costos y Presupuesto"] },
+            { "id": 615, "nombre": "Finanzas Públicas",                   "cuatrimestre": 1, "horas_semana": 3, "correlativas": ["Análisis Financiero"] },
+            { "id": 616, "nombre": "Planeamiento Estratégico",            "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Administración de Empresas"] },
+            { "id": 617, "nombre": "Ética Profesional",                   "cuatrimestre": 2, "horas_semana": 2, "correlativas": [] },
+            { "id": 618, "nombre": "Práctica Profesional II",             "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Práctica Profesional I", "Gestión Financiera Empresarial"] }
+          ]
+        }
+      ]
+    },
+    { "id": 7, "titulo": "Tecnicatura Superior en Higiene y Seguridad en el Trabajo", "tipo": "Tecnicatura", "duracion": "3 años", "color": "#E67E22", "icono": "🦺", "desc": "Formación de técnicos capacitados para prevenir riesgos laborales, gestionar condiciones de higiene y seguridad, y proteger la salud de los trabajadores en distintos ámbitos.",
+      "plan_estudios": [
+        {
+          "anio": 1, "label": "1° Año",
+          "materias": [
+            { "id": 701, "nombre": "Administración de las Organizaciones", "cuatrimestre": 1, "horas_semana": 6, "correlativas": [] },
+            { "id": 702, "nombre": "Psicología Laboral",                   "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 703, "nombre": "Física 1",                             "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 704, "nombre": "Química 1",                            "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 705, "nombre": "Medios de Representación",             "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 706, "nombre": "Medicina del Trabajo 1",               "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 707, "nombre": "Seguridad 1",                          "cuatrimestre": 2, "horas_semana": 6, "correlativas": [] },
+            { "id": 708, "nombre": "Derecho del Trabajo",                  "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 709, "nombre": "Práctica Profesionalizante 1",         "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] }
+          ]
+        },
+        {
+          "anio": 2, "label": "2° Año",
+          "materias": [
+            { "id": 710, "nombre": "Estadística",                          "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 711, "nombre": "Física 2",                             "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Física 1"] },
+            { "id": 712, "nombre": "Química 2",                            "cuatrimestre": 1, "horas_semana": 4, "correlativas": ["Química 1"] },
+            { "id": 713, "nombre": "Inglés Técnico",                       "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 714, "nombre": "Ergonomía",                            "cuatrimestre": 2, "horas_semana": 4, "correlativas": [] },
+            { "id": 715, "nombre": "Seguridad 2",                          "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Seguridad 1"] },
+            { "id": 716, "nombre": "Higiene Laboral y Medio Ambiente 1",   "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Química 1"] },
+            { "id": 717, "nombre": "Medicina del Trabajo 2",               "cuatrimestre": 2, "horas_semana": 4, "correlativas": ["Medicina del Trabajo 1"] },
+            { "id": 718, "nombre": "Práctica Profesionalizante 2",         "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Práctica Profesionalizante 1"] }
+          ]
+        },
+        {
+          "anio": 3, "label": "3° Año",
+          "materias": [
+            { "id": 719, "nombre": "Comunicación y Administración de Medios", "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 720, "nombre": "Capacitación de Personal",               "cuatrimestre": 1, "horas_semana": 4, "correlativas": [] },
+            { "id": 721, "nombre": "Seguridad 3",                            "cuatrimestre": 1, "horas_semana": 8, "correlativas": ["Seguridad 2"] },
+            { "id": 722, "nombre": "Higiene Laboral y Medio Ambiente 2",     "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Higiene Laboral y Medio Ambiente 1"] },
+            { "id": 723, "nombre": "Control de la Contaminación",            "cuatrimestre": 2, "horas_semana": 6, "correlativas": ["Higiene Laboral y Medio Ambiente 1"] },
+            { "id": 724, "nombre": "Práctica Profesionalizante 3",           "cuatrimestre": 2, "horas_semana": 12, "correlativas": ["Práctica Profesionalizante 2", "Seguridad 2"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

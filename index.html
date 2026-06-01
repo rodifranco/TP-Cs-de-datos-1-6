@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Estudiantes — Instituto N°57</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════ PANTALLA SELECTOR DE ROL ══════════ -->
+<div id="page-rol-selector" class="page active">
+  <div class="rol-selector-bg">
+    <div class="rol-selector-glow rol-glow-1"></div>
+    <div class="rol-selector-glow rol-glow-2"></div>
+    <div class="rol-selector-glow rol-glow-3"></div>
+  </div>
+  <div class="rol-selector-box">
+    <div class="rol-selector-logo">🎓</div>
+    <h1 class="rol-selector-title">Centro de Estudiantes</h1>
+    <p class="rol-selector-subtitle">Instituto N°57</p>
+    <p class="rol-selector-pregunta">¿Con qué perfil ingresás?</p>
+    <div class="rol-selector-cards">
+
+      <button class="rol-card rol-card-alumno" onclick="seleccionarRol('alumno')">
+        <div class="rol-card-icon">🎓</div>
+        <div class="rol-card-info">
+          <div class="rol-card-nombre">Estudiante</div>
+          <div class="rol-card-desc">Inscripciones, materias, calendario y novedades</div>
+        </div>
+        <div class="rol-card-arrow">→</div>
+      </button>
+
+      <button class="rol-card rol-card-docente" onclick="seleccionarRol('docente')">
+        <div class="rol-card-icon">📖</div>
+        <div class="rol-card-info">
+          <div class="rol-card-nombre">Docente</div>
+          <div class="rol-card-desc">Gestión de inscripciones, mesas y calendario académico</div>
+        </div>
+        <div class="rol-card-arrow">→</div>
+      </button>
+
+      <button class="rol-card rol-card-admin" onclick="seleccionarRol('admin')">
+        <div class="rol-card-icon">⚙️</div>
+        <div class="rol-card-info">
+          <div class="rol-card-nombre">Administrador</div>
+          <div class="rol-card-desc">Gestión completa del sistema, usuarios y estadísticas</div>
+        </div>
+        <div class="rol-card-arrow">→</div>
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="page-login" class="page">
+  <div class="login-box">
+
+    <!-- Encabezado dinámico según rol seleccionado -->
+    <div id="login-rol-header" class="login-rol-header">
+      <button class="btn-volver-selector" onclick="volverAlSelector()" title="Cambiar perfil">← Volver</button>
+      <div id="login-rol-badge" class="login-rol-badge-header login-rol-badge-alumno">
+        <span id="login-rol-icon">🎓</span>
+        <span id="login-rol-label">Estudiante</span>
+      </div>
+    </div>
+
+    <div class="login-logo">🎓</div>
+    <h1 class="login-title">Centro de Estudiantes</h1>
+    <p class="login-subtitle">Instituto N°57</p>
+
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchTab('login')">Iniciar sesión</button>
+      <button class="login-tab" onclick="switchTab('registro')">Crear cuenta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="tab-login" class="login-form active">
+      <div class="login-alert err" id="err-login"></div>
+      <div class="fgroup">
+        <label>Email institucional</label>
+        <input type="email" id="login-email" placeholder="tu@instituto.edu">
+      </div>
+      <div class="fgroup">
+        <label>Contraseña</label>
+        <input type="password" id="login-pass" placeholder="••••••••">
+      </div>
+      <button class="btn-login" onclick="handleLogin()">Ingresar →</button>
+
+      <!-- Acceso rápido demo: un solo botón contextual al rol elegido -->
+      <div class="acceso-rapido-sep"><span>Acceso rápido (demo)</span></div>
+      <button id="btn-demo-rol" class="btn-acceso-rapido" onclick="accesoRapidoDemoRol()">
+        ⚡ Ingresar como Estudiante (demo)
+      </button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="tab-registro" class="login-form">
+      <div class="login-alert err" id="err-reg"></div>
+      <div class="login-alert ok"  id="ok-reg"></div>
+      <div class="fgroup">
+        <label>Nombre completo</label>
+        <input type="text" id="reg-nombre" placeholder="Ej: Juan Pérez">
+      </div>
+      <div class="fgroup">
+        <label>DNI</label>
+        <input type="text" id="reg-dni" placeholder="Sin puntos ni espacios">
+      </div>
+      <div class="fgroup">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="tu@instituto.edu">
+      </div>
+      <div class="fgroup">
+        <label>Contraseña</label>
+        <input type="password" id="reg-pass" placeholder="Mínimo 6 caracteres">
+      </div>
+      <div class="fgroup">
+        <label>Repetir contraseña</label>
+        <input type="password" id="reg-pass2" placeholder="Repetí tu contraseña">
+      </div>
+      <!-- El select de perfil queda fijo al rol elegido en el selector (roles.js lo controla) -->
+      <select id="reg-perfil" style="display:none">
+        <option value="alumno">🎓 Estudiante</option>
+        <option value="docente">📖 Docente</option>
+        <option value="admin">⚙️ Administrador</option>
+      </select>
+      <button class="btn-login" onclick="handleRegistro()">Crear cuenta</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ APP ══════════ -->
+<div id="app">
+
+  <nav>
+    <span class="nav-logo" onclick="goTo('inicio')">🎓 Centro de Estudiantes</span>
+    <div class="nav-links">
+      <button onclick="goTo('inicio')"     id="nb-inicio">Inicio</button>
+      <button onclick="goTo('calendario')" id="nb-calendario">Calendario</button>
+      <button onclick="goTo('carreras')"   id="nb-carreras">Carreras</button>
+      <button onclick="goTo('perfil')"     id="nb-perfil">Mi Perfil</button>
+      <button onclick="goTo('docente')"    id="nb-docente" style="display:none;background:linear-gradient(135deg,#C77DFF22,#C77DFF11);border:1px solid #C77DFF44;color:#C77DFF">📖 Panel Docente</button>
+      <button onclick="goTo('admin')"      id="nb-admin"   style="display:none;background:linear-gradient(135deg,#AAFF0022,#AAFF0011);border:1px solid #AAFF0044;color:#AAFF00">⚙️ Administración</button>
+    </div>
+    <span id="nav-rol-badge" class="nav-rol-badge">🎓 Estudiante</span>
+    <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- ── INICIO ── -->
+    <div id="sec-inicio" class="section active">
+      <div class="hero">
+        <h1 id="hero-saludo">¡Bienvenido! 👋</h1>
+        <p>Instituto N°57 — Tecnicatura Superior en Ciencia de Datos e IA</p>
+      </div>
+      <div class="grid-cards">
+        <div class="home-card" onclick="goTo('carreras')">
+          <div class="card-icon">📚</div>
+          <h3>Carreras</h3>
+          <p>Conocé e inscribite a las carreras del instituto</p>
+          <span class="badge" style="background:#9B59B6;color:white;">Ver carreras →</span>
+        </div>
+        <div class="home-card" onclick="goTo('novedades')">
+          <div class="card-icon">📰</div>
+          <h3>Novedades</h3>
+          <p>Enterate de todo lo que pasa en el instituto</p>
+          <span class="badge" style="background:var(--primary);color:white;">Ver novedades →</span>
+        </div>
+        <div class="home-card" onclick="goTo('calendario')">
+          <div class="card-icon">📅</div>
+          <h3>Calendario</h3>
+          <p>Fechas importantes, parciales y entregas</p>
+          <span class="badge" style="background:var(--accent);color:white;">Ver calendario →</span>
+        </div>
+        <div class="home-card" onclick="goTo('perfil')">
+          <div class="card-icon">👤</div>
+          <h3>Mi Perfil</h3>
+          <p>Tu información y configuración</p>
+          <span class="badge" style="background:var(--primary-light);color:white;">Ver perfil →</span>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ── CALENDARIO ── -->
+    <div id="sec-calendario" class="section">
+      <div class="cal-topbar">
+        <div>
+          <h1 class="page-title">📅 Calendario Académico</h1>
+          <p class="page-subtitle">Hacé clic en cualquier día para agregar una fecha</p>
+        </div>
+        <button class="btn-abrir-nov-cal" onclick="abrirPanelNov()">📰 Novedades</button>
+      </div>
+
+      <!-- Panel deslizante de novedades -->
+      <div id="panel-nov-overlay" class="panel-nov-overlay" onclick="cerrarPanelNov()"></div>
+      <div id="panel-nov-cal" class="panel-nov-cal">
+        <div class="panel-nov-header">
+          <span>📰 Novedades</span>
+          <div class="panel-nov-header-btns">
+            <button id="btn-add-nov" class="btn-add-nov" onclick="toggleFormNov()" title="Nueva novedad">＋</button>
+            <button class="panel-nov-cerrar" onclick="cerrarPanelNov()">✕</button>
+          </div>
+        </div>
+        <!-- Formulario nueva novedad -->
+        <div id="form-nov-panel" class="form-nov-panel">
+          <div class="form-nov-titulo">✏️ Nueva novedad</div>
+          <div id="fn-err" class="fn-err" style="display:none"></div>
+          <div class="mfg"><label>Título *</label><input type="text" id="fn-titulo" placeholder="Ej: Recuperatorio de Matemáticas"></div>
+          <div class="mfg"><label>Contenido</label><textarea id="fn-contenido" rows="2" placeholder="Descripción opcional…"></textarea></div>
+          <div class="fn-row">
+            <div class="mfg" style="flex:1"><label>Fecha *</label><input type="date" id="fn-fecha"></div>
+            <div class="mfg" style="flex:1"><label>Categoría</label>
+              <select id="fn-cat">
+                <option value="1">📚 Académico</option>
+                <option value="2">🎉 Social</option>
+                <option value="3">🏛️ Institucional</option>
+                <option value="4">⚠️ Urgente</option>
+              </select>
+            </div>
+          </div>
+          <div class="fn-dest-row">
+            <input type="checkbox" id="fn-dest">
+            <label for="fn-dest">⭐ Marcar como destacada</label>
+          </div>
+          <div class="fn-btns">
+            <button class="btn btn-ghost" onclick="cerrarFormNov()">Cancelar</button>
+            <button class="btn btn-primary" onclick="guardarNovCustom()">Guardar novedad</button>
+          </div>
+        </div>
+        <div class="panel-nov-filtros">
+          <button class="filtro-btn activo" onclick="filtrarPanelNov(0,this)">Todas</button>
+          <button class="filtro-btn" onclick="filtrarPanelNov(1,this)">📚 Académico</button>
+          <button class="filtro-btn" onclick="filtrarPanelNov(2,this)">🎉 Social</button>
+          <button class="filtro-btn" onclick="filtrarPanelNov(3,this)">🏛️ Institucional</button>
+          <button class="filtro-btn" onclick="filtrarPanelNov(4,this)">⚠️ Urgente</button>
+        </div>
+        <div id="panel-nov-lista"></div>
+      </div>
+
+      <div class="cal-wrapper">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="cambiarMes(-1)">‹</button>
+          <h2 id="titulo-mes"></h2>
+          <button class="cal-nav-btn" onclick="cambiarMes(1)">›</button>
+        </div>
+        <div class="meses-row" id="fila-meses"></div>
+        <div class="anio-row">
+          <span style="font-size:13px;font-weight:700;color:var(--text-muted)">Año:</span>
+          <select class="anio-sel" id="sel-anio" onchange="cambiarAnio(this.value)"></select>
+        </div>
+        <div class="cal-nombres">
+          <div class="cal-nombre rojo">Dom</div>
+          <div class="cal-nombre">Lun</div><div class="cal-nombre">Mar</div>
+          <div class="cal-nombre">Mié</div><div class="cal-nombre">Jue</div>
+          <div class="cal-nombre">Vie</div>
+          <div class="cal-nombre rojo">Sáb</div>
+        </div>
+        <div class="cal-grid" id="grilla"></div>
+        <div class="leyenda">
+          <div class="ley-item"><div class="ley-dot" style="background:#C00000"></div>Parcial/Final</div>
+          <div class="ley-item"><div class="ley-dot" style="background:var(--primary)"></div>Entrega TP</div>
+          <div class="ley-item"><div class="ley-dot" style="background:var(--warning)"></div>Feriado</div>
+          <div class="ley-item"><div class="ley-dot" style="background:var(--accent)"></div>Institucional</div>
+          <div class="ley-item"><div class="ley-dot" style="background:#9B59B6"></div>Social</div>
+          <div class="ley-item"><div class="ley-dot" style="background:#4A9EFF"></div>Novedades</div>
+        </div>
+      </div>
+      <div class="proximas">
+        <h3>📌 Próximas fechas</h3>
+        <div id="lista-proximas"></div>
+      </div>
+
+      <div class="sec-novedades-cal">
+        <h3>📰 Novedades</h3>
+        <p class="sec-nov-subtitulo">Últimas novedades del instituto</p>
+        <div id="lista-novedades-cal"></div>
+      </div>
+    </div>
+
+    <!-- ── CARRERAS ── -->
+    <div id="sec-carreras" class="section">
+      <h1 class="page-title">📚 Carreras del Instituto</h1>
+      <p class="page-subtitle">Conocé la oferta académica del Instituto N°57 e inscribite</p>
+      <div class="carreras-grid" id="lista-carreras"></div>
+    </div>
+
+    <!-- ── PERFIL ── -->
+    <div id="sec-perfil" class="section">
+      <h1 class="page-title">👤 Mi Perfil</h1>
+      <p class="page-subtitle">Tu información personal y actividad</p>
+      <div class="perfil-grid">
+        <div>
+          <div class="perfil-card">
+            <div class="avatar" id="p-avatar">👤</div>
+            <div class="perfil-nombre" id="p-nombre">—</div>
+            <div class="perfil-badge-rol" id="p-rol">alumno</div>
+            <div id="p-datos"></div>
+          </div>
+        </div>
+        <div>
+          <div class="seccion">
+            <h3>📊 Mi actividad</h3>
+            <div class="stat-row">
+              <div class="stat-box"><div class="stat-num" id="stat-cal">0</div><div class="stat-label">Fechas agregadas</div></div>
+              <div class="stat-box"><div class="stat-num" id="stat-car">0</div><div class="stat-label">Carreras inscripto</div></div>
+            </div>
+          </div>
+          <div class="seccion">
+            <h3>✏️ Editar mis datos</h3>
+            <div class="alert-inline ok" id="p-ok">Datos guardados correctamente</div>
+            <div class="alert-inline err" id="p-err"></div>
+            <div class="mfg"><label>Nombre completo</label><input type="text" id="p-edit-nombre"></div>
+            <div class="mfg"><label>Email</label><input type="email" id="p-edit-email" disabled></div>
+            <div class="mfg"><label>DNI</label><input type="text" id="p-edit-dni"></div>
+            <button class="btn btn-primary" onclick="guardarPerfil()">Guardar cambios</button>
+          </div>
+          <div class="seccion">
+            <h3>🔒 Cambiar contraseña</h3>
+            <div class="alert-inline ok" id="p-pass-ok">Contraseña actualizada</div>
+            <div class="alert-inline err" id="p-pass-err"></div>
+            <div class="mfg"><label>Contraseña actual</label><input type="password" id="p-pass-act"></div>
+            <div class="mfg"><label>Nueva contraseña</label><input type="password" id="p-pass-new"></div>
+            <div class="mfg"><label>Repetir nueva contraseña</label><input type="password" id="p-pass-new2"></div>
+            <button class="btn btn-primary" onclick="cambiarPass()">Cambiar contraseña</button>
+          </div>
+          <div class="seccion">
+            <h3>⚙️ Cuenta</h3>
+            <button class="btn btn-danger-outline" onclick="logout()">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PANEL DOCENTE ── -->
+    <div id="sec-docente" class="section">
+      <div class="hero" style="background:linear-gradient(135deg,#1A0B2E,#2D1B69)">
+        <h1>📖 Panel Docente</h1>
+        <p>Confirmá inscripciones y gestioná el calendario académico</p>
+      </div>
+      <div id="docente-content" style="margin-top:24px"></div>
+    </div>
+
+    <!-- ── PANEL ADMIN ── -->
+    <div id="sec-admin" class="section">
+      <div class="hero" style="background:linear-gradient(135deg,#0A1A0A,#1A3A1A)">
+        <h1>⚙️ Panel de Administración</h1>
+        <p>Gestión completa del sistema — usuarios, carreras, inscripciones y contenido</p>
+      </div>
+      <div id="admin-content" style="margin-top:24px"></div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav">
+    <div class="mobile-nav-inner">
+      <button class="mob-btn active" id="mb-inicio"    onclick="goTo('inicio')"><span class="mob-icon">🏠</span>Inicio</button>
+      <button class="mob-btn" id="mb-calendario" onclick="goTo('calendario')"><span class="mob-icon">📅</span>Calendario</button>
+      <button class="mob-btn" id="mb-carreras"   onclick="goTo('carreras')"><span class="mob-icon">📚</span>Carreras</button>
+      <button class="mob-btn" id="mb-perfil"     onclick="goTo('perfil')"><span class="mob-icon">👤</span>Perfil</button>
+      <button class="mob-btn" id="mb-docente"    onclick="goTo('docente')" style="display:none"><span class="mob-icon">📖</span>Docente</button>
+      <button class="mob-btn" id="mb-admin"      onclick="goTo('admin')"   style="display:none"><span class="mob-icon">⚙️</span>Admin</button>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ══════════ MODALES ══════════ -->
+
+<!-- Modal calendario: agregar fecha -->
+<div class="modal-bg" id="modal-cal">
+  <div class="modal-box">
+    <div class="modal-title">Agregar fecha</div>
+    <div class="modal-sub" id="cal-modal-sub"></div>
+    <div class="mfg"><label>Título</label><input type="text" id="cal-input" placeholder="Ej: Parcial de Matemáticas"></div>
+    <div class="tipo-grid">
+      <button class="tipo-btn" id="tp1" onclick="selTipo('parcial','#C00000','tp1')">🔴 Parcial/Final</button>
+      <button class="tipo-btn" id="tp2" onclick="selTipo('entrega','#1F4E79','tp2')">📘 Entrega TP</button>
+      <button class="tipo-btn" id="tp3" onclick="selTipo('feriado','#FFC000','tp3')">🟡 Feriado</button>
+      <button class="tipo-btn" id="tp4" onclick="selTipo('institucional','#70AD47','tp4')">🟢 Institucional</button>
+      <button class="tipo-btn" id="tp5" onclick="selTipo('social','#9B59B6','tp5')">🟣 Social</button>
+    </div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="cerrarModal('modal-cal')">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarFecha()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal carrera: formulario inscripción -->
+<div class="modal-bg" id="modal-car">
+  <div class="modal-box">
+    <div class="modal-title">Inscripción a carrera</div>
+    <div class="modal-sub" id="car-modal-nombre"></div>
+    <div class="mfg"><label>Nombre completo</label><input type="text" id="car-nombre"></div>
+    <div class="mfg"><label>DNI</label><input type="text" id="car-dni"></div>
+    <div class="mfg"><label>Email</label><input type="email" id="car-email"></div>
+    <div class="mfg"><label>Teléfono</label><input type="text" id="car-tel" placeholder="Ej: 2241-123456"></div>
+    <div class="modal-btns">
+      <button class="btn btn-ghost" onclick="cerrarModal('modal-car')">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmarCarrera()">Inscribirme</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal carrera: éxito -->
+<div class="modal-bg" id="modal-car-ok">
+  <div class="modal-box" style="text-align:center">
+    <div style="font-size:52px;margin-bottom:12px">🎓</div>
+    <div class="modal-title" style="text-align:center;color:#276749">¡Inscripción enviada!</div>
+    <div class="modal-sub" id="car-ok-texto" style="text-align:center;margin-top:8px"></div>
+    <button class="btn btn-accent" style="width:100%;margin-top:20px" onclick="cerrarModal('modal-car-ok')">Aceptar</button>
+  </div>
+</div>
+
+<!-- Modal plan de estudios -->
+<div class="modal-bg" id="modal-plan">
+  <div class="modal-box modal-plan-box">
+    <div class="plan-modal-header">
+      <div>
+        <div class="modal-title" id="plan-modal-titulo"></div>
+        <div class="plan-modal-subtitulo" id="plan-modal-subtitulo"></div>
+      </div>
+      <button class="plan-modal-cerrar" onclick="cerrarModal('modal-plan')">✕</button>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="plan-progress-wrap">
+      <div class="plan-progress-info">
+        <span>Materias inscriptas: <strong id="plan-stat-insc">0</strong> / <strong id="plan-stat-total">0</strong></span>
+        <span id="plan-progress-pct" class="plan-progress-pct">0%</span>
+      </div>
+      <div class="plan-progress-bg">
+        <div class="plan-progress-bar" id="plan-progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="plan-leyenda">
+      <span class="plan-ley-item"><span class="plan-ley-dot dot-libre"></span>Disponible</span>
+      <span class="plan-ley-item"><span class="plan-ley-dot dot-insc"></span>Inscripto</span>
+      <span class="plan-ley-item"><span class="plan-ley-dot dot-bloq"></span>Bloqueado</span>
+    </div>
+
+    <!-- Tabs de año -->
+    <div class="plan-tabs" id="plan-tabs"></div>
+
+    <!-- Paneles -->
+    <div id="plan-panels"></div>
+  </div>
+</div>
+
+<!-- Modal mesas de examen -->
+<div class="modal-bg" id="modal-mesas">
+  <div class="modal-box modal-mesas-box">
+    <div class="mesas-modal-header">
+      <div>
+        <div class="modal-title" id="mesas-modal-titulo"></div>
+        <div class="mesas-modal-subtitulo" id="mesas-modal-subtitulo"></div>
+      </div>
+      <button class="plan-modal-cerrar" onclick="cerrarModal('modal-mesas')">✕</button>
+    </div>
+    <div class="mesas-tabs-wrap">
+      <div class="mesas-tabs" id="mesas-tabs"></div>
+    </div>
+    <div class="mesas-body" id="mesas-body"></div>
+  </div>
+</div>
+
+
+<script>
+  /* ════════════════════════════════════════════════
+     DATA mínima — solo estructura base.
+     La API REST es la ÚNICA fuente de datos.
+     api-sync.js rellena todos los arrays al arrancar.
+  ════════════════════════════════════════════════ */
+
+  window.DATA = {
+
+    /* Sin usuarios base hardcodeados.
+       _sincUsuarios() (api-sync.js) vuelca GET /usuarios
+       en ce_registered al arrancar la app. */
+    "usuarios_base": [],
+
+    /* Categorías: constantes de UI, no provienen de la API */
+    "novedades": {
+      "categorias": [
+        { "id": 1, "nombre": "Académico",     "color": "#1F4E79", "icono": "📚" },
+        { "id": 2, "nombre": "Social",        "color": "#70AD47", "icono": "🎉" },
+        { "id": 3, "nombre": "Institucional", "color": "#FFC000", "icono": "🏛️" },
+        { "id": 4, "nombre": "Urgente",       "color": "#C00000", "icono": "⚠️" }
+      ],
+      "items": []
+    },
+
+    /* Rellenado por GET /calendario → api-sync._sincCalendario */
+    "calendario_base": [],
+
+    /* Rellenado por GET /eventos → api-sync._sincEventos */
+    "eventos": [],
+
+    /* Planes de estudio cargados desde data.json local (la API no los incluye).
+       api-sync._sincCarreras mergea los datos de la API preservando plan_estudios. */
+    "carreras": [{"id": 1,"titulo": "Profesorado de Educación Inicial","tipo": "Profesorado","duracion": "4 años","color": "#9B59B6","icono": "👶","desc": "Forma docentes capacitados para acompañar el desarrollo integral de niños en la primera infancia, con sólida formación pedagógica y didáctica.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 101,"nombre": "Pedagogía","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 102,"nombre": "Psicología Educacional","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 103,"nombre": "Didáctica General","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 104,"nombre": "Historia de la Educación","cuatrimestre": 2,"horas_semana": 3,"correlativas": []},{"id": 105,"nombre": "Problemáticas Socioculturales","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 106,"nombre": "Práctica Docente I","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 107,"nombre": "Didáctica de Nivel Inicial","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Didáctica General"]},{"id": 108,"nombre": "Literatura Infantil","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 109,"nombre": "Desarrollo Psicomotriz","cuatrimestre": 1,"horas_semana": 3,"correlativas": ["Psicología Educacional"]},{"id": 110,"nombre": "Expresión Artística","cuatrimestre": 2,"horas_semana": 3,"correlativas": []},{"id": 111,"nombre": "Matemática para el Nivel Inicial","cuatrimestre": 2,"horas_semana": 3,"correlativas": []},{"id": 112,"nombre": "Práctica Docente II","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Práctica Docente I"]}]},{"anio": 3,"label": "3° Año","materias": [{"id": 113,"nombre": "Ciencias Naturales y su Didáctica","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 114,"nombre": "Ciencias Sociales y su Didáctica","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 115,"nombre": "Educación Musical","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 116,"nombre": "Educación Física","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 117,"nombre": "Lengua y Literatura","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Literatura Infantil"]},{"id": 118,"nombre": "Práctica Docente III","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Práctica Docente II"]}]},{"anio": 4,"label": "4° Año","materias": [{"id": 119,"nombre": "Gestión de Instituciones Educativas","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 120,"nombre": "Ética y Deontología Profesional","cuatrimestre": 1,"horas_semana": 2,"correlativas": []},{"id": 121,"nombre": "Investigación Educativa","cuatrimestre": 1,"horas_semana": 3,"correlativas": ["Pedagogía"]},{"id": 122,"nombre": "Política Educacional","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 123,"nombre": "Taller Integrador","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Investigación Educativa"]},{"id": 124,"nombre": "Práctica Docente IV (Residencia)","cuatrimestre": 2,"horas_semana": 8,"correlativas": ["Práctica Docente III"]}]}]},{"id": 2,"titulo": "Curso de Formación Básica en Inglés","tipo": "Curso","duracion": "1 año","color": "#E67E22","icono": "🇬🇧","desc": "Introducción al idioma inglés con énfasis en comunicación oral y escrita. Ideal para quienes desean iniciarse en el aprendizaje del idioma.","plan_estudios": [{"anio": 1,"label": "1° Cuatrimestre","materias": [{"id": 201,"nombre": "Inglés Básico I","cuatrimestre": 1,"horas_semana": 6,"correlativas": []},{"id": 202,"nombre": "Fonética y Pronunciación","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 203,"nombre": "Comprensión Lectora Básica","cuatrimestre": 1,"horas_semana": 3,"correlativas": []}]},{"anio": 2,"label": "2° Cuatrimestre","materias": [{"id": 204,"nombre": "Inglés Básico II","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Inglés Básico I"]},{"id": 205,"nombre": "Escritura y Redacción","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Inglés Básico I"]},{"id": 206,"nombre": "Conversación y Expresión Oral","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Fonética y Pronunciación"]}]}]},{"id": 3,"titulo": "Tecnicatura Superior en Enfermería","tipo": "Tecnicatura","duracion": "3 años","color": "#E74C3C","icono": "🏥","desc": "Formación de técnicos en enfermería con capacidades para la atención y cuidado de pacientes en distintos ámbitos de la salud.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 301,"nombre": "Anatomía y Fisiología","cuatrimestre": 1,"horas_semana": 5,"correlativas": []},{"id": 302,"nombre": "Introducción a la Enfermería","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 303,"nombre": "Bioquímica Aplicada","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 304,"nombre": "Microbiología e Higiene","cuatrimestre": 2,"horas_semana": 3,"correlativas": []},{"id": 305,"nombre": "Farmacología Básica","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Anatomía y Fisiología"]},{"id": 306,"nombre": "Enfermería Básica","cuatrimestre": 2,"horas_semana": 5,"correlativas": ["Introducción a la Enfermería"]}]},{"anio": 2,"label": "2° Año","materias": [{"id": 307,"nombre": "Enfermería Médico-Quirúrgica I","cuatrimestre": 1,"horas_semana": 5,"correlativas": ["Enfermería Básica"]},{"id": 308,"nombre": "Nutrición y Dietética","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 309,"nombre": "Salud Pública y Comunitaria","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 310,"nombre": "Enfermería Médico-Quirúrgica II","cuatrimestre": 2,"horas_semana": 5,"correlativas": ["Enfermería Médico-Quirúrgica I"]},{"id": 311,"nombre": "Pediatría y Neonatología","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Enfermería Básica"]},{"id": 312,"nombre": "Práctica Profesional I","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Enfermería Médico-Quirúrgica I"]}]},{"anio": 3,"label": "3° Año","materias": [{"id": 313,"nombre": "Enfermería en Salud Mental","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Enfermería Médico-Quirúrgica II"]},{"id": 314,"nombre": "Enfermería Obstétrica","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Enfermería Médico-Quirúrgica II"]},{"id": 315,"nombre": "Urgencias y Emergencias","cuatrimestre": 2,"horas_semana": 5,"correlativas": ["Enfermería Médico-Quirúrgica II"]},{"id": 316,"nombre": "Administración en Servicios de Salud","cuatrimestre": 2,"horas_semana": 3,"correlativas": []},{"id": 317,"nombre": "Ética Profesional","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 318,"nombre": "Práctica Profesional II","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Práctica Profesional I","Enfermería Médico-Quirúrgica II"]}]}]},{"id": 4,"titulo": "Tecnicatura Superior en Ciencia de Datos e IA","tipo": "Tecnicatura","duracion": "3 años","color": "#1F4E79","icono": "🤖","desc": "Carrera orientada al análisis de datos, machine learning e inteligencia artificial. Alta demanda en el mercado laboral actual.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 1,"nombre": "Lógica Computacional","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 2,"nombre": "Administración y Gestión de Bases de Datos","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 3,"nombre": "Elementos de Análisis Matemático","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 4,"nombre": "Estadística y Probabilidades para Gestión de Datos","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 5,"nombre": "Inglés para Ciencia de Datos e IA I","cuatrimestre": 1,"horas_semana": 2,"correlativas": []},{"id": 6,"nombre": "Inglés para Ciencia de Datos e IA II","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 7,"nombre": "Técnicas de Programación","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 8,"nombre": "PP: Aproximación al Campo Laboral","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 9,"nombre": "Desarrollo de Sistemas de Inteligencia Artificial","cuatrimestre": 1,"horas_semana": 5,"correlativas": ["Administración y Gestión de Bases de Datos","Lógica Computacional"]},{"id": 10,"nombre": "Modelizado de Minería de Datos","cuatrimestre": 2,"horas_semana": 5,"correlativas": []},{"id": 11,"nombre": "Técnicas de Procesamiento del Habla","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 12,"nombre": "Procesamiento de Aprendizaje Automático","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 13,"nombre": "Ciencia de Datos","cuatrimestre": 1,"horas_semana": 6,"correlativas": ["Administración y Gestión de Bases de Datos","Estadística y Probabilidades para Gestión de Datos"]},{"id": 14,"nombre": "PP: Análisis y Exploración de Datos","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Ciencia de Datos"]}]},{"anio": 3,"label": "3° Año","materias": [{"id": 15,"nombre": "Gestión de Proyectos","cuatrimestre": 1,"horas_semana": 2,"correlativas": []},{"id": 16,"nombre": "Taller de Comunicación","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 17,"nombre": "Seminario de Actualización","cuatrimestre": 1,"horas_semana": 7,"correlativas": []},{"id": 18,"nombre": "Técnicas de Procesamiento Digital de Imágenes","cuatrimestre": 2,"horas_semana": 7,"correlativas": []},{"id": 19,"nombre": "PP: Modelizado de Sistemas de IA","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Desarrollo de Sistemas de Inteligencia Artificial"]},{"id": 20,"nombre": "PP: Proyecto Integrador","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["PP: Análisis y Exploración de Datos","PP: Modelizado de Sistemas de IA"]},{"id": 21,"nombre": "Tecnología y Ambiente","cuatrimestre": 1,"horas_semana": 2,"correlativas": []},{"id": 22,"nombre": "Trabajo, Tecnología y Sociedad","cuatrimestre": 2,"horas_semana": 2,"correlativas": []}]}]},{"id": 5,"titulo": "Tecnicatura Superior en Acompañamiento Terapéutico","tipo": "Tecnicatura","duracion": "3 años","color": "#70AD47","icono": "🤝","desc": "Formación de profesionales que brindan apoyo y acompañamiento a personas con distintas necesidades en el ámbito de la salud mental.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 101,"nombre": "Salud Pública y Salud Mental","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 102,"nombre": "Contextualización del Campo Profesional del AT","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 103,"nombre": "Principios Médicos y de Psicofarmacología","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 104,"nombre": "Fundamentos de Psicología General e Intervención Sociocomunitaria","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 105,"nombre": "Psicología de los Ciclos Vitales","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 106,"nombre": "Psicopatología","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Fundamentos de Psicología General e Intervención Sociocomunitaria"]},{"id": 107,"nombre": "Modalidades de Intervención en el Acompañamiento Terapéutico","cuatrimestre": 1,"horas_semana": 8,"correlativas": []},{"id": 108,"nombre": "Prácticas Profesionalizantes 1","cuatrimestre": 2,"horas_semana": 8,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 201,"nombre": "Investigación en Salud","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Salud Pública y Salud Mental"]},{"id": 202,"nombre": "Modelo de Ocupación Humana","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 203,"nombre": "Ética","cuatrimestre": 1,"horas_semana": 2,"correlativas": []},{"id": 204,"nombre": "Acompañamiento Terapéutico","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Modalidades de Intervención en el Acompañamiento Terapéutico"]},{"id": 205,"nombre": "Psicología de Grupos","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 206,"nombre": "Sistemas Familiares","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 207,"nombre": "Psicofarmacología","cuatrimestre": 2,"horas_semana": 2,"correlativas": ["Principios Médicos y de Psicofarmacología"]},{"id": 208,"nombre": "Prácticas Profesionalizantes 2","cuatrimestre": 2,"horas_semana": 6,"correlativas": []}]},{"anio": 3,"label": "3° Año","materias": [{"id": 301,"nombre": "Inglés","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 302,"nombre": "Organización y Gestión de los Servicios de Salud Mental","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Salud Pública y Salud Mental"]},{"id": 303,"nombre": "Intervención Comunitaria y Recursos Sociales","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 304,"nombre": "Acompañamiento Terapéutico en la Niñez y Adolescencia","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Acompañamiento Terapéutico"]},{"id": 305,"nombre": "Acompañamiento Terapéutico del Adulto y Adulto Mayor","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Acompañamiento Terapéutico"]},{"id": 306,"nombre": "Prácticas Profesionalizantes 3","cuatrimestre": 1,"horas_semana": 6,"correlativas": []}]}]},{"id": 8,"titulo": "Tecnicatura Superior en Comunicación Multimedial","tipo": "Tecnicatura","duracion": "3 años","color": "#C0392B","icono": "🎬","desc": "Formación de técnicos en comunicación multimedial con capacidades en diseño, producción audiovisual, medios digitales y programación web.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 801,"nombre": "Álgebra","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 802,"nombre": "Análisis Matemático I","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 803,"nombre": "Inglés Técnico I","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 804,"nombre": "Administración de las Organizaciones","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 805,"nombre": "Metodología de la Investigación","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 806,"nombre": "Introducción a la Programación","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 807,"nombre": "Fundamentos de Fotografía, Imagen y Sonido","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 808,"nombre": "Comunicación","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 809,"nombre": "Diseño de Información Conceptual","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 810,"nombre": "Laboratorio de Medios Digitales I","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 811,"nombre": "Probabilidad y Estadística","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Álgebra"]},{"id": 812,"nombre": "Análisis Matemático II","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Análisis Matemático I"]},{"id": 813,"nombre": "Inglés Técnico II","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Inglés Técnico I"]},{"id": 814,"nombre": "Programación WEB","cuatrimestre": 1,"horas_semana": 6,"correlativas": ["Introducción a la Programación"]},{"id": 815,"nombre": "Medios Audiovisuales","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Fundamentos de Fotografía, Imagen y Sonido"]},{"id": 816,"nombre": "Medios Editoriales","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Diseño de Información Conceptual"]},{"id": 817,"nombre": "Laboratorio de Medios Digitales II","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Laboratorio de Medios Digitales I"]},{"id": 818,"nombre": "Espacio de Definición Institucional I","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]},{"anio": 3,"label": "3° Año","materias": [{"id": 819,"nombre": "Investigación Operativa","cuatrimestre": 1,"horas_semana": 6,"correlativas": ["Probabilidad y Estadística"]},{"id": 820,"nombre": "Economía Empresarial","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 821,"nombre": "Inglés Técnico III","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Inglés Técnico II"]},{"id": 822,"nombre": "Marketing Aplicado","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Comunicación"]},{"id": 823,"nombre": "Edición de Video","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Medios Audiovisuales"]},{"id": 824,"nombre": "Proyecto","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Programación WEB","Medios Editoriales"]},{"id": 825,"nombre": "Práctica Profesional","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Laboratorio de Medios Digitales II"]},{"id": 826,"nombre": "Espacio de Definición Institucional II","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]}]},{"id": 9,"titulo": "Profesorado en Psicopedagogía","tipo": "Profesorado","duracion": "4 años","color": "#2E86AB","icono": "🧠","desc": "Carrera orientada a la formación de profesionales capaces de acompañar procesos de aprendizaje, realizar diagnósticos psicopedagógicos e intervenir en contextos educativos, clínicos e institucionales.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 901,"nombre": "Filosofía","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación General"},{"id": 902,"nombre": "Estado y Sociedad","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 903,"nombre": "Didáctica y Curriculum","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 904,"nombre": "Pedagogía","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 905,"nombre": "Psicología General","cuatrimestre": 1,"horas_anio": 96,"horas_semana": 3,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 906,"nombre": "Estadística Aplicada","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 907,"nombre": "Bases Neurofisiológicas del Aprendizaje","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 908,"nombre": "Psicopedagogía","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación Específica"},{"id": 909,"nombre": "Práctica Profesional I: Inserción al Campo Psicopedagógico","cuatrimestre": 2,"horas_anio": 96,"horas_semana": 3,"correlativas": [],"campo": "Práctica Profesional"}]},{"anio": 2,"label": "2° Año","materias": [{"id": 910,"nombre": "Problemáticas Socioculturales Contemporáneas","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación General"},{"id": 911,"nombre": "Psicología Psicoanalítica","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología General"],"campo": "Formación de Fundamento"},{"id": 912,"nombre": "Psicología Cognitiva","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología General"],"campo": "Formación de Fundamento"},{"id": 913,"nombre": "Psicología del Lenguaje","cuatrimestre": 1,"horas_anio": 96,"horas_semana": 3,"correlativas": ["Psicología General"],"campo": "Formación de Fundamento"},{"id": 914,"nombre": "Taller de Evaluación","cuatrimestre": 2,"horas_anio": 32,"horas_semana": 1,"correlativas": ["Estadística Aplicada"],"campo": "Formación de Fundamento"},{"id": 915,"nombre": "Taller de Medios y Recursos Didácticos","cuatrimestre": 2,"horas_anio": 32,"horas_semana": 1,"correlativas": ["Didáctica y Curriculum"],"campo": "Formación de Fundamento"},{"id": 916,"nombre": "Psicología del Desarrollo I","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología General"],"campo": "Formación Específica"},{"id": 917,"nombre": "Psicología del Aprendizaje I","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología General","Psicopedagogía"],"campo": "Formación Específica"},{"id": 918,"nombre": "Diagnóstico Psicopedagógico I","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicopedagogía","Estadística Aplicada"],"campo": "Formación Específica"},{"id": 919,"nombre": "EDI (Espacio de Definición Institucional)","cuatrimestre": 2,"horas_anio": 32,"horas_semana": 1,"correlativas": [],"campo": "EDI"},{"id": 920,"nombre": "Práctica Profesional II","cuatrimestre": 2,"horas_anio": 96,"horas_semana": 3,"correlativas": ["Práctica Profesional I: Inserción al Campo Psicopedagógico"],"campo": "Práctica Profesional"}]},{"anio": 3,"label": "3° Año","materias": [{"id": 921,"nombre": "Abordaje de Problemáticas Institucionales en el Ámbito Escolar","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Pedagogía","Problemáticas Socioculturales Contemporáneas"],"campo": "Formación General"},{"id": 922,"nombre": "Lengua y su Enseñanza","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología del Lenguaje"],"campo": "Formación de Fundamento"},{"id": 923,"nombre": "Matemática y su Enseñanza","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 924,"nombre": "Neurociencias","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Bases Neurofisiológicas del Aprendizaje"],"campo": "Formación de Fundamento"},{"id": 925,"nombre": "Psicología del Desarrollo II","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología del Desarrollo I"],"campo": "Formación Específica"},{"id": 926,"nombre": "Psicología del Aprendizaje II","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología del Aprendizaje I"],"campo": "Formación Específica"},{"id": 927,"nombre": "Psicopatología","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicología Psicoanalítica","Psicología Cognitiva"],"campo": "Formación Específica"},{"id": 928,"nombre": "Análisis y Dinámica de Grupos","cuatrimestre": 2,"horas_anio": 32,"horas_semana": 1,"correlativas": ["Psicología General"],"campo": "Formación Específica"},{"id": 929,"nombre": "Atención al Sujeto Discapacitado","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Diagnóstico Psicopedagógico I"],"campo": "Formación Específica"},{"id": 930,"nombre": "Diagnóstico Psicopedagógico II","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Diagnóstico Psicopedagógico I"],"campo": "Formación Específica"},{"id": 931,"nombre": "EDI (Espacio de Definición Institucional)","cuatrimestre": 2,"horas_anio": 32,"horas_semana": 1,"correlativas": [],"campo": "EDI"},{"id": 932,"nombre": "Eje Diagnóstico Psicopedagógico (PP III)","cuatrimestre": 2,"horas_anio": 96,"horas_semana": 3,"correlativas": ["Práctica Profesional II","Diagnóstico Psicopedagógico I"],"campo": "Práctica Profesional"}]},{"anio": 4,"label": "4° Año","materias": [{"id": 933,"nombre": "Deontología y Ética Profesional","cuatrimestre": 1,"horas_anio": 48,"horas_semana": 2,"correlativas": [],"campo": "Formación de Fundamento"},{"id": 934,"nombre": "Metodología de la Investigación Aplicada","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Estadística Aplicada"],"campo": "Formación de Fundamento"},{"id": 935,"nombre": "Taller de Alfabetización","cuatrimestre": 1,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Lengua y su Enseñanza"],"campo": "Formación Específica"},{"id": 936,"nombre": "Prevención, Diagnóstico y Tratamiento Psicopedagógico","cuatrimestre": 1,"horas_anio": 96,"horas_semana": 3,"correlativas": ["Diagnóstico Psicopedagógico II","Psicología del Aprendizaje II"],"campo": "Formación Específica"},{"id": 937,"nombre": "Psicopedagogía Laboral","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Psicopedagogía"],"campo": "Formación Específica"},{"id": 938,"nombre": "Psicopedagogía Institucional","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Abordaje de Problemáticas Institucionales en el Ámbito Escolar"],"campo": "Formación Específica"},{"id": 939,"nombre": "Psicopedagogía e Integración del Sujeto con Discapacidad","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": ["Atención al Sujeto Discapacitado"],"campo": "Formación Específica"},{"id": 940,"nombre": "EDI (Espacio de Definición Institucional)","cuatrimestre": 2,"horas_anio": 64,"horas_semana": 2,"correlativas": [],"campo": "EDI"},{"id": 941,"nombre": "Práctica Profesional IV: Orientación Vocacional","cuatrimestre": 2,"horas_anio": 192,"horas_semana": 6,"correlativas": ["Eje Diagnóstico Psicopedagógico (PP III)","Prevención, Diagnóstico y Tratamiento Psicopedagógico"],"campo": "Práctica Profesional"}]}]},{"id": 6,"titulo": "Tecnicatura Superior en Administración Financiera","tipo": "Tecnicatura","duracion": "3 años","color": "#FFC000","icono": "💰","desc": "Carrera orientada a la gestión financiera, contabilidad y administración de recursos en organizaciones públicas y privadas.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 601,"nombre": "Contabilidad Básica","cuatrimestre": 1,"horas_semana": 5,"correlativas": []},{"id": 602,"nombre": "Matemática Financiera","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 603,"nombre": "Economía General","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 604,"nombre": "Contabilidad Intermedia","cuatrimestre": 2,"horas_semana": 5,"correlativas": ["Contabilidad Básica"]},{"id": 605,"nombre": "Estadística Aplicada","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Matemática Financiera"]},{"id": 606,"nombre": "Derecho Empresarial","cuatrimestre": 2,"horas_semana": 3,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 607,"nombre": "Análisis Financiero","cuatrimestre": 1,"horas_semana": 5,"correlativas": ["Contabilidad Intermedia"]},{"id": 608,"nombre": "Costos y Presupuesto","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Contabilidad Intermedia"]},{"id": 609,"nombre": "Administración de Empresas","cuatrimestre": 1,"horas_semana": 3,"correlativas": []},{"id": 610,"nombre": "Mercado de Capitales","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Análisis Financiero"]},{"id": 611,"nombre": "Tributación y Legislación Fiscal","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Derecho Empresarial"]},{"id": 612,"nombre": "Práctica Profesional I","cuatrimestre": 2,"horas_semana": 3,"correlativas": ["Análisis Financiero"]}]},{"anio": 3,"label": "3° Año","materias": [{"id": 613,"nombre": "Gestión Financiera Empresarial","cuatrimestre": 1,"horas_semana": 5,"correlativas": ["Mercado de Capitales"]},{"id": 614,"nombre": "Auditoría y Control Interno","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Costos y Presupuesto"]},{"id": 615,"nombre": "Finanzas Públicas","cuatrimestre": 1,"horas_semana": 3,"correlativas": ["Análisis Financiero"]},{"id": 616,"nombre": "Planeamiento Estratégico","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Administración de Empresas"]},{"id": 617,"nombre": "Ética Profesional","cuatrimestre": 2,"horas_semana": 2,"correlativas": []},{"id": 618,"nombre": "Práctica Profesional II","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Práctica Profesional I","Gestión Financiera Empresarial"]}]}]},{"id": 7,"titulo": "Tecnicatura Superior en Higiene y Seguridad en el Trabajo","tipo": "Tecnicatura","duracion": "3 años","color": "#E67E22","icono": "🦺","desc": "Formación de técnicos capacitados para prevenir riesgos laborales, gestionar condiciones de higiene y seguridad, y proteger la salud de los trabajadores en distintos ámbitos.","plan_estudios": [{"anio": 1,"label": "1° Año","materias": [{"id": 701,"nombre": "Administración de las Organizaciones","cuatrimestre": 1,"horas_semana": 6,"correlativas": []},{"id": 702,"nombre": "Psicología Laboral","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 703,"nombre": "Física 1","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 704,"nombre": "Química 1","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 705,"nombre": "Medios de Representación","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 706,"nombre": "Medicina del Trabajo 1","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 707,"nombre": "Seguridad 1","cuatrimestre": 2,"horas_semana": 6,"correlativas": []},{"id": 708,"nombre": "Derecho del Trabajo","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 709,"nombre": "Práctica Profesionalizante 1","cuatrimestre": 2,"horas_semana": 4,"correlativas": []}]},{"anio": 2,"label": "2° Año","materias": [{"id": 710,"nombre": "Estadística","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 711,"nombre": "Física 2","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Física 1"]},{"id": 712,"nombre": "Química 2","cuatrimestre": 1,"horas_semana": 4,"correlativas": ["Química 1"]},{"id": 713,"nombre": "Inglés Técnico","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 714,"nombre": "Ergonomía","cuatrimestre": 2,"horas_semana": 4,"correlativas": []},{"id": 715,"nombre": "Seguridad 2","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Seguridad 1"]},{"id": 716,"nombre": "Higiene Laboral y Medio Ambiente 1","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Química 1"]},{"id": 717,"nombre": "Medicina del Trabajo 2","cuatrimestre": 2,"horas_semana": 4,"correlativas": ["Medicina del Trabajo 1"]},{"id": 718,"nombre": "Práctica Profesionalizante 2","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Práctica Profesionalizante 1"]}]},{"anio": 3,"label": "3° Año","materias": [{"id": 719,"nombre": "Comunicación y Administración de Medios","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 720,"nombre": "Capacitación de Personal","cuatrimestre": 1,"horas_semana": 4,"correlativas": []},{"id": 721,"nombre": "Seguridad 3","cuatrimestre": 1,"horas_semana": 8,"correlativas": ["Seguridad 2"]},{"id": 722,"nombre": "Higiene Laboral y Medio Ambiente 2","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Higiene Laboral y Medio Ambiente 1"]},{"id": 723,"nombre": "Control de la Contaminación","cuatrimestre": 2,"horas_semana": 6,"correlativas": ["Higiene Laboral y Medio Ambiente 1"]},{"id": 724,"nombre": "Práctica Profesionalizante 3","cuatrimestre": 2,"horas_semana": 12,"correlativas": ["Práctica Profesionalizante 2","Seguridad 2"]}]}]}]
+
+  };
+</script>
+<script src="api.js"></script>
+<script src="app.js"></script>
+<script src="roles.js"></script>
+<script src="api-sync.js"></script>
+
+<script>
+/* ════════════════════════════════════════════════
+   SELECTOR DE ROL — lógica de pantalla inicial
+   Se ejecuta después de todos los scripts.
+════════════════════════════════════════════════ */
+
+var _rolSeleccionado = 'alumno'; // valor interno, no cambiar
+
+var _rolConfig = {
+  alumno:  { icon: '🎓', label: 'Estudiante',        badgeCls: 'login-rol-badge-alumno',  demoCls: 'btn-demo-rol-alumno',  demoTxt: '⚡ Ingresar como Estudiante (demo)' },
+  docente: { icon: '📖', label: 'Docente',        badgeCls: 'login-rol-badge-docente', demoCls: 'btn-demo-rol-docente', demoTxt: '⚡ Ingresar como Docente (demo)' },
+  admin:   { icon: '⚙️', label: 'Administrador',  badgeCls: 'login-rol-badge-admin',   demoCls: 'btn-demo-rol-admin',   demoTxt: '⚡ Ingresar como Admin (demo)' },
+};
+
+function seleccionarRol(rol) {
+  _rolSeleccionado = rol;
+  var cfg = _rolConfig[rol] || _rolConfig.alumno;
+
+  var badge = document.getElementById('login-rol-badge');
+  badge.className = 'login-rol-badge-header ' + cfg.badgeCls;
+  document.getElementById('login-rol-icon').textContent  = cfg.icon;
+  document.getElementById('login-rol-label').textContent = cfg.label;
+
+  var btnDemo = document.getElementById('btn-demo-rol');
+  btnDemo.className = 'btn-acceso-rapido ' + cfg.demoCls;
+  btnDemo.textContent = cfg.demoTxt;
+
+  var placeholders = { alumno: 'juan@instituto.edu', docente: 'profe@instituto.edu', admin: 'admin@instituto.edu' };
+  var emailInput = document.getElementById('login-email');
+  if (emailInput) emailInput.placeholder = placeholders[rol] || 'tu@instituto.edu';
+
+  /* Actualizar el select de perfil vía roles.js para que respete
+     el rol elegido (evita que _restringirSelectRegistro lo pise). */
+  if (typeof _restringirSelectRegistro === 'function') {
+    _restringirSelectRegistro();
+  } else {
+    var sel = document.getElementById('reg-perfil');
+    if (sel) sel.value = rol;
+  }
+
+  document.getElementById('page-rol-selector').classList.remove('active');
+  document.getElementById('page-login').classList.add('active');
+  document.getElementById('login-email').value = '';
+  document.getElementById('login-pass').value  = '';
+  document.getElementById('err-login').style.display = 'none';
+  switchTab('login');
+}
+
+function volverAlSelector() {
+  document.getElementById('page-login').classList.remove('active');
+  document.getElementById('page-rol-selector').classList.add('active');
+}
+
+function accesoRapidoDemoRol() {
+  accesoRapidoRol(_rolSeleccionado);
+}
+
+/* Override logout: regresa al selector de rol */
+(function() {
+  var _origLogout = logout;
+  logout = function() {
+    _origLogout();
+    document.getElementById('page-login').classList.remove('active');
+    document.getElementById('page-rol-selector').classList.add('active');
+    _rolSeleccionado = 'alumno'; // valor interno, no cambiar
+  };
+})();
+
+/* ════════════════════════════════════════════════
+   AUTO-RESTAURAR SESIÓN al refrescar la página
+   Espera a que la API sincronice usuarios antes de
+   llamar initApp(), para evitar que allUsers() devuelva
+   un array vacío y el login/acceso rápido falle.
+════════════════════════════════════════════════ */
+(function() {
+  var sesion = null;
+  try { sesion = JSON.parse(localStorage.getItem('ce_user')); } catch(e) {}
+
+  if (!(sesion && sesion.email && sesion.perfil)) return;
+
+  _rolSeleccionado = sesion.perfil || 'alumno';
+
+  document.getElementById('page-rol-selector').classList.remove('active');
+  document.getElementById('page-login').classList.remove('active');
+
+  // Overlay de carga mientras la API sincroniza
+  var _ov = document.createElement('div');
+  _ov.id = 'api-preload-overlay';
+  _ov.style.cssText = 'position:fixed;inset:0;background:#0A0F1E;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:99999;font-family:sans-serif;color:#7A9CC0;font-size:14px;';
+  _ov.innerHTML = '<div style="width:36px;height:36px;border:3px solid #00F5FF33;border-top-color:#00F5FF;border-radius:50%;animation:_ov-spin 0.8s linear infinite"></div><span>Cargando datos…</span>';
+  var _st = document.createElement('style');
+  _st.textContent = '@keyframes _ov-spin{to{transform:rotate(360deg)}}';
+  document.head.appendChild(_st);
+  document.body.appendChild(_ov);
+
+  var _intentos = 0;
+  function _esperar() {
+    /* IMPORTANTE: ce_registered vive en _memStore (api-sync.js lo redirige
+       a memoria). No leer de localStorage — siempre devuelve [].
+       Usar window._apiSyncDone como señal de que la sincronización terminó. */
+    var listo = window._apiSyncDone || _intentos >= 60;
+    if (listo) {
+      _ov.style.transition = 'opacity 0.3s';
+      _ov.style.opacity = '0';
+      setTimeout(function(){ _ov.remove(); }, 300);
+      if (typeof initApp === 'function') initApp();
+      return;
+    }
+    _intentos++;
+    setTimeout(_esperar, 100);
+  }
+  setTimeout(_esperar, 200);
+})();
+</script>
+
+</body>
+</html>
